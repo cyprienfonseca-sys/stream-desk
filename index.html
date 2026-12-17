@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stream Desk — Installation</title>
+<meta name="description" content="Installe l'application Stream Desk pour configurer tes 12 touches et tes 3 potentiomètres.">
+<meta name="theme-color" content="#0E1016">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+  :root{
+    --bg:#0E1016; --panel:#161922; --card:#1F2330; --card2:#2A2F40;
+    --accent:#7C5CFF; --accent2:#6847F0; --text:#E8EAF0; --muted:#8A90A2;
+    --ok:#3DDC97; --err:#FF5C7A;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    overflow-x:hidden;background:var(--bg); color:var(--text);
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+    line-height:1.55; -webkit-font-smoothing:antialiased;
+    background-image:radial-gradient(900px 500px at 70% -10%,rgba(124,92,255,.22),transparent 60%),
+                     radial-gradient(700px 400px at -10% 30%,rgba(61,220,151,.07),transparent 60%);
+    background-repeat:no-repeat;
+  }
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:980px;margin:0 auto;padding:0 22px}
+  /* ---------- Hero ---------- */
+  header{padding:44px 0 10px}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.3px;color:var(--muted)}
+  .brand svg{width:30px;height:30px}
+  .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center;padding:34px 0 50px}
+  .tag{display:inline-block;font-size:13px;color:var(--ok);background:rgba(61,220,151,.1);
+       border:1px solid rgba(61,220,151,.3);padding:4px 12px;border-radius:99px;margin-bottom:18px}
+  h1{font-size:clamp(34px,5vw,50px);line-height:1.05;letter-spacing:-1px;margin-bottom:16px}
+  h1 span{color:var(--accent)}
+  .lead{font-size:19px;color:#C9CDDA;max-width:480px;margin-bottom:28px}
+  .btn{
+    display:inline-flex;align-items:center;gap:12px;background:var(--accent);color:#fff;
+    font-weight:700;font-size:18px;padding:16px 28px;border-radius:14px;
+    box-shadow:0 10px 30px rgba(124,92,255,.35);transition:.15s;
+  }
+  .btn:hover{background:var(--accent2);text-decoration:none;transform:translateY(-2px)}
+  .btn svg{width:22px;height:22px}
+  .meta{margin-top:14px;font-size:14px;color:var(--muted)}
+  /* ---------- Maquette du deck ---------- */
+  .deck{
+    background:linear-gradient(160deg,#1c2030,#12151d);border:1px solid #2a2f40;
+    border-radius:22px;padding:22px;box-shadow:0 30px 60px rgba(0,0,0,.5);
+  }
+  .knobs{display:flex;justify-content:space-around;margin-bottom:20px}
+  .knob{width:54px;height:54px;border-radius:50%;
+        background:radial-gradient(circle at 35% 30%,#3a4058,#1a1d29);border:2px solid #343a50;position:relative}
+  .knob::after{content:"";position:absolute;left:50%;top:6px;width:3px;height:14px;background:var(--accent);
+               border-radius:2px;transform:translateX(-50%) rotate(var(--r,0deg));transform-origin:50% 21px}
+  .keys{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .key{aspect-ratio:1;border-radius:12px;background:var(--card);border:1px solid #2f3550;
+       display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+       font-size:11px;color:var(--muted);box-shadow:inset 0 -3px 0 rgba(0,0,0,.35)}
+  .key b{font-size:22px;color:var(--text);font-weight:400}
+  .key.on{border-color:var(--accent);background:#272a45}
+  .key.red{background:#3A1E28;border-color:var(--err)}
+  .key.empty{opacity:.45}
+  /* ---------- Sections ---------- */
+  section{padding:44px 0}
+  h2{font-size:30px;letter-spacing:-.5px;margin-bottom:8px}
+  .sub{color:var(--muted);margin-bottom:28px}
+  .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;counter-reset:s}
+  .step{background:var(--panel);border:1px solid #232838;border-radius:18px;padding:24px;position:relative}
+  .step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:38px;height:38px;
+                border-radius:50%;background:var(--accent);font-weight:700;margin-bottom:14px}
+  .step h3{font-size:19px;margin-bottom:6px}
+  .step p{color:#B7BCCB;font-size:15px}
+  .step code,.faq code{background:#0b0d13;border:1px solid #262b3b;padding:1px 7px;border-radius:6px;font-size:13px;color:#cfd3e2}
+  .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .card{background:var(--panel);border:1px solid #232838;border-radius:16px;padding:20px}
+  .card .ic{font-size:26px;margin-bottom:8px}
+  .card h3{font-size:17px;margin-bottom:4px}
+  .card p{font-size:14.5px;color:#B7BCCB}
+  .pots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+  .pot{background:linear-gradient(160deg,#1e2236,#161922);border:1px solid #2a2f48;border-radius:16px;padding:18px;text-align:center}
+  .pot b{display:block;font-size:30px;color:var(--accent)}
+  .pot span{font-size:14px;color:#B7BCCB}
+  /* ---------- Avertissement Windows ---------- */
+  .warn{background:rgba(255,200,87,.07);border:1px solid rgba(255,200,87,.35);border-radius:18px;padding:24px}
+  .warn h3{color:#FFC857;margin-bottom:6px}
+  .warn ol{margin:10px 0 0 22px;color:#D9DCE6}
+  .warn li{margin:4px 0}
+  .win{margin-top:16px;max-width:420px;background:#f3f3f3;color:#111;border-radius:6px;overflow:hidden;
+       font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+  .win .t{background:#0f3d8a;color:#fff;padding:14px 16px}
+  .win .t b{display:block;font-size:16px;margin-bottom:2px}
+  .win .b{padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  .win u{color:#0f3d8a;cursor:default}
+  .win .go{background:#0f3d8a;color:#fff;padding:6px 14px;border-radius:3px}
+  .win .go.hi{outline:3px solid #FFC857;outline-offset:2px}
+  /* ---------- FAQ ---------- */
+  .faq details{background:var(--panel);border:1px solid #232838;border-radius:14px;padding:16px 20px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+  .faq summary::after{content:"+";color:var(--accent);font-size:22px;line-height:1}
+  .faq details[open] summary::after{content:"–"}
+  .faq details p,.faq details ul{margin-top:10px;color:#B7BCCB;font-size:15px}
+  .faq ul{margin-left:20px}
+  .cta{text-align:center;padding:30px 0 10px}
+  footer{border-top:1px solid #1d2130;margin-top:40px;padding:28px 0 50px;text-align:center;color:var(--muted);font-size:14px}
+  @media(max-width:760px){
+    .hero{grid-template-columns:minmax(0,1fr)}
+    .steps,.grid,.pots{grid-template-columns:minmax(0,1fr)}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#7C5CFF"/>
+      <g fill="#fff"><rect x="12" y="12" width="17" height="17" rx="4"/><rect x="35" y="12" width="17" height="17" rx="4" opacity=".7"/>
+      <rect x="12" y="35" width="17" height="17" rx="4" opacity=".7"/><rect x="35" y="35" width="17" height="17" rx="4"/></g></svg>
+    STREAM DESK
+  </div>
+</header>
+
+<div class="hero">
+  <div>
+    <span class="tag">● Un cadeau fait main</span>
+    <h1>Ton Stream Desk,<br><span>prêt en 2 minutes.</span></h1>
+    <p class="lead">12 touches, 3 potentiomètres, un câble USB-C. Il te manque juste l'application pour décider ce que chaque touche fait.</p>
+    <a class="btn" id="dl" href="https://github.com/cyprienfonseca-sys/stream-desk/releases/latest/download/Stream-Desk.exe">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
+      Télécharger pour Windows
+    </a>
+    <p class="meta">Windows 10 / 11 · environ 33 Mo · rien à installer, un seul fichier</p>
+  </div>
+
+  <div class="deck" aria-hidden="true">
+    <div class="knobs">
+      <div class="knob" style="--r:40deg"></div><div class="knob" style="--r:-30deg"></div><div class="knob" style="--r:75deg"></div>
+    </div>
+    <div class="keys">
+      <div class="key red"><b>🎙</b>Micro</div>
+      <div class="key on"><b>⏯</b>Play / Pause</div>
+      <div class="key"><b>⏮</b>Précédent</div>
+      <div class="key"><b>⏭</b>Suivant</div>
+      <div class="key"><b>🔇</b>Couper son</div>
+      <div class="key"><b>📷</b>Capture</div>
+      <div class="key"><b>🌐</b>Twitch</div>
+      <div class="key"><b>🚀</b>Jeu</div>
+      <div class="key"><b>🖥</b>Setup</div>
+      <div class="key empty"><b>·</b></div>
+      <div class="key empty"><b>·</b></div>
+      <div class="key empty"><b>·</b></div>
+    </div>
+  </div>
+</div>
+
+<section id="install">
+  <h2>Installation</h2>
+  <p class="sub">Trois étapes, aucune connaissance technique nécessaire.</p>
+  <div class="steps">
+    <div class="step"><h3>Branche-le</h3>
+      <p>Relie le Stream Desk à ton PC avec le câble USB-C (un câble qui transmet des données, pas un simple câble de charge).</p></div>
+    <div class="step"><h3>Télécharge et lance</h3>
+      <p>Clique sur le bouton violet plus haut. Range <code>Stream-Desk.exe</code> dans un dossier à toi (par exemple Documents), puis double-clique dessus.</p></div>
+    <div class="step"><h3>Configure</h3>
+      <p>L'appli détecte le deck toute seule. Clique sur une touche dans la fenêtre, choisis son action. C'est sauvegardé automatiquement.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="warn">
+    <h3>⚠ Windows peut afficher « Windows a protégé votre ordinateur »</h3>
+    <p>C'est normal : l'appli est faite maison et n'est pas signée par un éditeur connu. Elle ne contient rien de dangereux. Pour la lancer :</p>
+    <ol>
+      <li>Clique sur <b>Informations complémentaires</b></li>
+      <li>Puis sur <b>Exécuter quand même</b></li>
+    </ol>
+    <div class="win" aria-hidden="true">
+      <div class="t"><b>Windows a protégé votre ordinateur</b>Microsoft Defender SmartScreen a empêché le démarrage d'une application non reconnue.</div>
+      <div class="b"><u>Informations complémentaires</u><span class="go hi">Exécuter quand même</span></div>
+    </div>
+    <p style="margin-top:14px;font-size:14px;color:#B7BCCB">Si ton navigateur dit que le fichier est « rarement téléchargé », choisis <b>Conserver</b>. Il ne se produit qu'une seule fois.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Ce que tu peux faire</h2>
+  <p class="sub">Chaque touche peut déclencher l'une de ces actions. Tu changes quand tu veux, sans toucher au matériel.</p>
+  <div class="grid">
+    <div class="card"><div class="ic">⌨</div><h3>Raccourci clavier</h3><p>Tu cliques sur « Enregistrer », tu fais ton raccourci, c'est fait. Capture d'écran, Alt+Tab, OBS…</p></div>
+    <div class="card"><div class="ic">♫</div><h3>Contrôle média</h3><p>Lecture, pause, piste suivante ou précédente, volume. Spotify, YouTube, Deezer, VLC…</p></div>
+    <div class="card"><div class="ic">🎙</div><h3>Couper le micro</h3><p>Un appui et le micro est coupé. La touche passe en rouge pour que tu le saches.</p></div>
+    <div class="card"><div class="ic">🚀</div><h3>Lancer un programme</h3><p>Un jeu, Discord, OBS, un document, un dossier : n'importe quoi sur ton PC.</p></div>
+    <div class="card"><div class="ic">🌐</div><h3>Ouvrir un site</h3><p>Ta chaîne Twitch, ton tableau de bord, une playlist : un appui et la page s'ouvre.</p></div>
+    <div class="card"><div class="ic">🖥</div><h3>Setup d'écran</h3><p>Place tes fenêtres comme tu les aimes, enregistre, et une touche les rouvre toutes au même endroit.</p></div>
+    <div class="card"><div class="ic">✎</div><h3>Écrire un texte</h3><p>Une phrase que tu tapes souvent, ton pseudo, un message de stream : tapé tout seul.</p></div>
+    <div class="card"><div class="ic">⚙</div><h3>Commande Windows</h3><p>Pour aller plus loin, lance n'importe quelle commande en arrière-plan.</p></div>
+  </div>
+  <div class="pots">
+    <div class="pot"><b>🔊</b><span>Potentiomètre 1<br>Volume général</span></div>
+    <div class="pot"><b>☀</b><span>Potentiomètre 2<br>Luminosité de l'écran</span></div>
+    <div class="pot"><b>🎤</b><span>Potentiomètre 3<br>Volume du micro</span></div>
+  </div>
+  <p class="meta" style="margin-top:14px">Ces rôles sont ceux par défaut : chaque potentiomètre se réassigne ou s'inverse dans l'appli. Un petit affichage à l'écran, comme celui de Windows, montre le niveau quand tu tournes.</p>
+</section>
+
+<section class="faq">
+  <h2>Un souci ?</h2>
+  <p class="sub">Les questions les plus probables.</p>
+
+  <details><summary>L'appli ne trouve pas mon Stream Desk</summary>
+    <ul>
+      <li>Vérifie que le câble USB-C transmet les données (essaie un autre câble).</li>
+      <li>Branche-le directement sur le PC plutôt que sur un hub.</li>
+      <li>Ferme le moniteur série d'Arduino s'il est ouvert, il occupe le port.</li>
+      <li>Si le port n'apparaît toujours pas, installe le pilote <a href="https://www.silabs.com/developer-tools/usb-to-uart-bridge-vcp-drivers" target="_blank" rel="noopener">CP210x</a> puis rebranche.</li>
+    </ul>
+  </details>
+  <details><summary>J'ai fermé la fenêtre, l'appli tourne encore ?</summary>
+    <p>Oui, c'est voulu : la croix cache la fenêtre mais l'appli reste active près de l'horloge pour que les touches marchent. Clique sur son icône pour la rouvrir, ou fais un clic droit puis <b>Quitter</b> pour l'arrêter vraiment.</p>
+  </details>
+  <details><summary>Comment la lancer automatiquement avec Windows ?</summary>
+    <p>Dans la fenêtre, active l'interrupteur <b>« Lancer au démarrage de Windows »</b>. L'appli démarre alors cachée et se connecte dès que le deck est branché. Ne déplace plus le fichier <code>.exe</code> après avoir activé cette option.</p>
+  </details>
+  <details><summary>La luminosité ne change pas</summary>
+    <p>Elle marche sur l'écran d'un PC portable et sur les écrans externes qui acceptent le réglage par câble (DDC/CI, à activer dans le menu de l'écran). Sur les autres, elle reste sans effet : le reste fonctionne normalement.</p>
+  </details>
+  <details><summary>Mon antivirus bloque ou supprime le fichier</summary>
+    <p>L'appli simule des appuis de touches (c'est son rôle), ce qui inquiète parfois les antivirus. Autorise le fichier ou ajoute-le aux exceptions, puis relance.</p>
+  </details>
+  <details><summary>Où sont mes réglages ? Comment tout désinstaller ?</summary>
+    <p>Ils sont dans <code>%APPDATA%\StreamDesk\config.json</code> (colle ce chemin dans l'Explorateur de fichiers). Pour désinstaller : désactive « Lancer au démarrage », quitte l'appli, supprime le <code>.exe</code> et ce dossier. Rien d'autre n'est installé.</p>
+  </details>
+</section>
+
+<div class="cta">
+  <a class="btn" href="https://github.com/cyprienfonseca-sys/stream-desk/releases/latest/download/Stream-Desk.exe">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
+    Télécharger Stream Desk
+  </a>
+</div>
+
+<footer>
+  Stream Desk · conçu, soudé, imprimé en 3D et programmé à la main<br>
+  ESP32 · 12 switchs · 3 potentiomètres · application Windows
+</footer>
+
+</div>
+</body>
+</html>
